@@ -1,0 +1,89 @@
+<h1 class="page-title">Taskuri</h1>
+<p class="page-subtitle">Creează taskuri și urmărește-le live.</p>
+
+<mat-card appearance="outlined" class="create">
+  <mat-card-header><mat-card-title>Task nou</mat-card-title></mat-card-header>
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="create()" class="form">
+      <mat-form-field class="title">
+        <mat-label>Titlu</mat-label>
+        <input matInput formControlName="title" required />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Agent</mat-label>
+        <mat-select formControlName="agentId">
+          <mat-option value="">Neasignat (decide orchestratorul)</mat-option>
+          @for (agent of enabledAgents(); track agent.id) {
+            <mat-option [value]="agent.id">{{ agent.name }} ({{ agent.id }})</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field class="description">
+        <mat-label>Descriere</mat-label>
+        <textarea matInput formControlName="description" rows="2"></textarea>
+      </mat-form-field>
+      <div class="actions">
+        @if (submitError(); as error) {
+          <span class="error">{{ error }}</span>
+        }
+        <button mat-flat-button type="submit" [disabled]="form.invalid || submitting()">
+          <mat-icon>add</mat-icon> Creează
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
+
+<p class="muted hint">
+  <mat-icon inline>info</mat-icon>
+  Până când agenții rulează singuri, poți simula progresul cu butoanele de pe fiecare task.
+</p>
+
+<div class="list">
+  @for (task of live.tasks(); track task.id) {
+    <mat-card appearance="outlined" class="task">
+      <div class="task-head">
+        <app-task-status [status]="task.status" />
+        <span class="task-title">{{ task.title }}</span>
+        <span class="muted small">{{ task.createdAt | date: 'dd.MM HH:mm' }}</span>
+      </div>
+      @if (task.description) {
+        <p class="muted">{{ task.description }}</p>
+      }
+      <div class="muted small">
+        @if (live.agent(task.agentId); as agent) {
+          Agent: <a [routerLink]="['/agents', agent.id]">{{ agent.name }}</a>
+        } @else {
+          Neasignat
+        }
+        @if (task.message) {
+          · {{ task.message }}
+        }
+      </div>
+      @if (task.status === 'Running') {
+        <mat-progress-bar mode="determinate" [value]="task.progress" />
+      }
+      @if (isOpen(task)) {
+        <div class="task-actions">
+          @if (task.status === 'Queued') {
+            <button mat-button (click)="update(task, { status: 'Running', progress: 0, message: 'Pornit' })">
+              <mat-icon>play_arrow</mat-icon> Start
+            </button>
+          } @else {
+            <button mat-button (click)="update(task, { progress: Math.min(task.progress + 25, 100) })">
+              <mat-icon>fast_forward</mat-icon> +25%
+            </button>
+          }
+          <button mat-button (click)="update(task, { status: 'Completed', message: 'Gata' })">
+            <mat-icon>check</mat-icon> Finalizează
+          </button>
+          <button mat-button (click)="update(task, { status: 'Failed', message: 'Eșuat manual' })">
+            <mat-icon>close</mat-icon> Eșuează
+          </button>
+        </div>
+      }
+    </mat-card>
+  } @empty {
+    <p class="muted">Niciun task.</p>
+  }
+</div>

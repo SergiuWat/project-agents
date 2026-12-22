@@ -1,0 +1,69 @@
+<div class="title-row">
+  <div>
+    <h1 class="page-title">Setări</h1>
+    <p class="page-subtitle">Providerii LLM și starea configurației agenților.</p>
+  </div>
+  <button mat-stroked-button (click)="load(); live.refresh()" [disabled]="loading()">
+    <mat-icon>refresh</mat-icon> Verifică din nou
+  </button>
+</div>
+
+<h2 class="section-title">Provideri LLM</h2>
+<div class="grid">
+  @for (p of providers(); track p.id) {
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>{{ p.name }}</mat-card-title>
+        <mat-card-subtitle>{{ p.kind === 'local' ? 'Local' : 'Cloud' }} · {{ p.baseUrl }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content class="provider">
+        <div class="checks">
+          @if (p.reachable !== null) {
+            <span [class]="p.reachable ? 'ok' : 'bad'">
+              <mat-icon inline>{{ p.reachable ? 'check_circle' : 'error' }}</mat-icon>
+              {{ p.reachable ? 'Pornit' : 'Nu răspunde — pornește aplicația Ollama' }}
+            </span>
+          }
+          <span [class]="p.configured ? 'ok' : 'bad'">
+            <mat-icon inline>{{ p.configured ? 'check_circle' : 'key_off' }}</mat-icon>
+            {{ p.configured ? 'Configurat' : 'Lipsește cheia API' }}
+          </span>
+        </div>
+
+        @for (key of p.missingSecrets; track key) {
+          <div class="command">
+            <code>{{ secretCommand(key) }}</code>
+          </div>
+        }
+
+        <div class="muted">Modele folosite de agenți:</div>
+        <mat-chip-set>
+          @for (m of p.models; track m) {
+            <mat-chip disableRipple>{{ m }}</mat-chip>
+          }
+        </mat-chip-set>
+
+        @if (p.installedModels; as installed) {
+          <div class="muted">Instalate local: {{ installed.length ? installed.join(', ') : 'niciunul' }}</div>
+        }
+
+        @if (p.notes) {
+          <p class="muted notes">{{ p.notes }}</p>
+        }
+      </mat-card-content>
+    </mat-card>
+  } @empty {
+    <p class="muted">{{ loading() ? 'Se încarcă…' : 'Nu am putut citi providerii.' }}</p>
+  }
+</div>
+
+<h2 class="section-title">Probleme de configurare</h2>
+<mat-card appearance="outlined">
+  <mat-card-content>
+    @for (issue of live.issues(); track issue) {
+      <div class="issue"><mat-icon inline>warning</mat-icon> {{ issue }}</div>
+    } @empty {
+      <div class="ok"><mat-icon inline>check_circle</mat-icon> Toți agenții sunt configurați corect.</div>
+    }
+  </mat-card-content>
+</mat-card>

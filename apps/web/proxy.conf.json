@@ -1,0 +1,19 @@
+{
+  "/api": {
+    "target": "http://localhost:5113",
+    "secure": false
+  },
+  "/hubs": {
+    "target": "http://localhost:5113",
+    "secure": false,
+    "ws": true
+  },
+  "/openapi": {
+    "target": "http://localhost:5113",
+    "secure": false
+  },
+  "/docs-content": {
+    "target": "http://localhost:5113",
+    "secure": false
+  }
+}

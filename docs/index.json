@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Începe aici",
+    "pages": [
+      { "file": "overview.md", "title": "Prezentare generală", "icon": "home" },
+      { "file": "running.md", "title": "Pornirea aplicației", "icon": "play_circle" },
+      { "file": "SETUP.md", "title": "Setup pe PC nou (acasă)", "icon": "computer" }
+    ]
+  },
+  {
+    "name": "Arhitectură",
+    "pages": [
+      { "file": "architecture.md", "title": "Cum se leagă totul", "icon": "account_tree" }
+    ]
+  },
+  {
+    "name": "Codul explicat",
+    "pages": [
+      { "file": "backend.md", "title": "Backend (C#)", "icon": "dns" },
+      { "file": "frontend.md", "title": "Frontend (Angular)", "icon": "web" }
+    ]
+  },
+  {
+    "name": "Agenți",
+    "pages": [
+      { "file": "agents.md", "title": "Agenți și skill-uri", "icon": "smart_toy" },
+      { "file": "skill-sources.md", "title": "Surse pentru skill-uri", "icon": "library_books" }
+    ]
+  },
+  {
+    "name": "Întreținere",
+    "pages": [
+      { "file": "maintenance.md", "title": "Documentație și dead code", "icon": "cleaning_services" }
+    ]
+  }
+]

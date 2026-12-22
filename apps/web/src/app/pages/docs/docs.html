@@ -1,0 +1,52 @@
+<div class="layout">
+  <nav class="side">
+    @for (category of categories(); track category.name) {
+      <div class="category">{{ category.name }}</div>
+      <mat-nav-list>
+        @for (p of category.pages; track p.slug) {
+          <a
+            mat-list-item
+            [routerLink]="['/docs', p.slug]"
+            [activated]="p.slug === page()?.slug"
+          >
+            <mat-icon matListItemIcon>{{ p.icon }}</mat-icon>
+            <span matListItemTitle>{{ p.title }}</span>
+          </a>
+        }
+      </mat-nav-list>
+    }
+  </nav>
+
+  <mat-form-field class="picker" subscriptSizing="dynamic">
+    <mat-label>Pagină</mat-label>
+    <mat-select [value]="page()?.slug" (valueChange)="router.navigate(['/docs', $event])">
+      @for (category of categories(); track category.name) {
+        <mat-optgroup [label]="category.name">
+          @for (p of category.pages; track p.slug) {
+            <mat-option [value]="p.slug">{{ p.title }}</mat-option>
+          }
+        </mat-optgroup>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <section class="content">
+    @if (index.isLoading() || content.isLoading()) {
+      <mat-progress-bar mode="indeterminate" />
+    }
+    @if (index.error() || content.error()) {
+      <p class="muted">
+        Nu am putut încărca pagina. Documentația e servită de Gateway: pornește-l cu
+        <code>dotnet run --project src/Gateway --launch-profile http</code>. Între timp o poți citi în
+        VS Code, în folderul <code>docs/</code>.
+      </p>
+    } @else if (content.hasValue()) {
+      <app-markdown [source]="content.value()" />
+      <p class="muted source">
+        <mat-icon inline>edit_note</mat-icon> Sursa: <code>docs/{{ page()?.file }}</code>
+      </p>
+    } @else if (categories().length > 0 && !page()) {
+      <p class="muted">Pagina <code>{{ slug() }}</code> nu există.</p>
+    }
+  </section>
+</div>

@@ -1,0 +1,57 @@
+<mat-sidenav-container class="shell">
+  <mat-sidenav
+    #drawer
+    [mode]="isMobile() ? 'over' : 'side'"
+    [opened]="!isMobile()"
+    class="nav"
+  >
+    <div class="brand">
+      <mat-icon>hub</mat-icon>
+      <span>Project Agents</span>
+    </div>
+    <mat-nav-list>
+      @for (item of nav; track item.path) {
+        <a
+          mat-list-item
+          [routerLink]="item.path"
+          routerLinkActive
+          #rla="routerLinkActive"
+          [activated]="rla.isActive"
+          (click)="isMobile() && drawer.close()"
+        >
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar class="toolbar">
+      @if (isMobile()) {
+        <button mat-icon-button (click)="drawer.toggle()" aria-label="Meniu">
+          <mat-icon>menu</mat-icon>
+        </button>
+      }
+      <span class="spacer"></span>
+      <span class="connection" [class]="'conn-' + live.connection()" [matTooltip]="connectionLabel()">
+        <span class="dot"></span>
+        @if (!isMobile()) {
+          {{ connectionLabel() }}
+        }
+      </span>
+    </mat-toolbar>
+
+    @if (live.error(); as error) {
+      <div class="banner error">
+        <mat-icon>cloud_off</mat-icon>
+        <span>{{ error }}</span>
+        <button mat-button (click)="live.refresh()">Reîncearcă</button>
+      </div>
+    }
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

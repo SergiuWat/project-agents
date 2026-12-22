@@ -1,0 +1,12 @@
+{
+  "id": "research.searcher",
+  "name": "Web Searcher",
+  "description": "Caută pe web (DuckDuckGo, opțional Tavily) și returnează cele mai relevante URL-uri.",
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "enabled": false,
+  "collaborators": [
+    "research.planner",
+    "research.reader"
+  ]
+}

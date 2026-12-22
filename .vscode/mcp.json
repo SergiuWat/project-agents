@@ -1,0 +1,17 @@
+{
+  // MCP servers available to Copilot agents in this workspace (VS Code: Copilot Chat → tools).
+  // angular-cli: official Angular MCP server from the locally installed CLI (no download needed).
+  // Tools: get_best_practices (version-matched rules), search_documentation (angular.dev), list_projects, ...
+  "servers": {
+    "angular-cli": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/apps/web/node_modules/@angular/cli/bin/ng.js",
+        "mcp",
+        "--root",
+        "${workspaceFolder}/apps/web"
+      ]
+    }
+  }
+}

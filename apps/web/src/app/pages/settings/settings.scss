@@ -1,0 +1,49 @@
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.provider {
+  display: grid;
+  gap: 10px;
+}
+
+.checks {
+  display: grid;
+  gap: 4px;
+}
+
+.ok {
+  color: var(--app-success);
+}
+
+.bad {
+  color: var(--mat-sys-error);
+}
+
+.command {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--mat-sys-surface-container-highest);
+  overflow-x: auto;
+  font-size: 12px;
+}
+
+.notes {
+  margin: 0;
+  font: var(--mat-sys-body-small);
+}
+
+.issue {
+  padding: 4px 0;
+  color: var(--app-warning);
+}

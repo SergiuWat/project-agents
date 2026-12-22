@@ -1,0 +1,9 @@
+{
+  "id": "core.maintainer",
+  "name": "Agent Maintainer",
+  "description": "Administrează agenții: adaugă/modifică agenți, categorii, skill-uri și provideri LLM, și îi spune utilizatorului ce are nevoie de la el (chei API, modele de descărcat).",
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "enabled": true,
+  "collaborators": ["core.orchestrator"]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "webdev",
+  "name": "Web Development",
+  "description": "Echipă care construiește aplicații web: un agent de UI și unul de backend, legați printr-un contract API.",
+  "icon": "code",
+  "order": 2
+}

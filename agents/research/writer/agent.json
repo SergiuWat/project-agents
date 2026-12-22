@@ -1,0 +1,12 @@
+{
+  "id": "research.writer",
+  "name": "Report Writer",
+  "description": "Sintetizează sursele într-un raport clar, cu citări pentru fiecare afirmație.",
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "enabled": false,
+  "collaborators": [
+    "research.reader",
+    "research.fact-checker"
+  ]
+}

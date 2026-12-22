@@ -1,0 +1,12 @@
+{
+  "id": "research.reader",
+  "name": "Content Reader",
+  "description": "Descarcă paginile și extrage textul curat (trafilatura) și metadatele surselor.",
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "enabled": false,
+  "collaborators": [
+    "research.searcher",
+    "research.writer"
+  ]
+}

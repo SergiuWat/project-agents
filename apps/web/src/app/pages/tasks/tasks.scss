@@ -1,0 +1,69 @@
+.form {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0 16px;
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.description,
+.actions {
+  grid-column: 1 / -1;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+}
+
+.error {
+  color: var(--mat-sys-error);
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 16px 0;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.task {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.task-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.task-title {
+  flex: 1;
+  font: var(--mat-sys-title-small);
+}
+
+.small {
+  font: var(--mat-sys-body-small);
+}
+
+.task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}

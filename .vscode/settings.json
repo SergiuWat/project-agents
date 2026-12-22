@@ -1,0 +1,7 @@
+{
+  // The corporate laptop ships a 32-bit Node in Program Files (x86), which can't run Angular's native
+  // build tools. Prefer the portable x64 Node from docs/SETUP.md when it exists; harmless elsewhere.
+  "terminal.integrated.env.windows": {
+    "PATH": "${env:LOCALAPPDATA}\\Programs\\node-x64;${env:USERPROFILE}\\.local\\bin;${env:PATH}"
+  }
+}

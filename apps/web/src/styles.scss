@@ -1,0 +1,123 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+@use 'styles/markdown';
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light dark;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+  height: 100%;
+}
+/* You can add global styles to this file, and also import other style files */
+
+:root {
+  --app-success: light-dark(#1b873f, #4ade80);
+  --app-warning: light-dark(#b45309, #fbbf24);
+  --app-info: light-dark(#1d4ed8, #60a5fa);
+}
+
+h1.page-title {
+  font: var(--mat-sys-headline-small);
+  margin: 0 0 4px;
+}
+
+p.page-subtitle {
+  margin: 0 0 24px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+h2.section-title {
+  font: var(--mat-sys-title-medium);
+  margin: 32px 0 12px;
+}
+
+.muted {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+
+  &.error {
+    background: var(--mat-sys-error-container);
+    color: var(--mat-sys-on-error-container);
+  }
+
+  &.warning {
+    background: color-mix(in srgb, var(--app-warning) 15%, transparent);
+  }
+}
+
+// Task status chips (app-task-status)
+.status-queued {
+  background: var(--mat-sys-surface-container-highest);
+  color: var(--mat-sys-on-surface-variant);
+}
+.status-running {
+  background: color-mix(in srgb, var(--app-info) 18%, transparent);
+  color: var(--app-info);
+}
+.status-completed {
+  background: color-mix(in srgb, var(--app-success) 18%, transparent);
+  color: var(--app-success);
+}
+.status-failed {
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+.status-cancelled {
+  background: var(--mat-sys-surface-container-highest);
+  color: var(--mat-sys-outline);
+}
+
+// Agent state dots (app-agent-state)
+.state-idle {
+  background: var(--app-success);
+}
+.state-busy {
+  background: var(--app-info);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+.state-disabled {
+  background: var(--mat-sys-outline-variant);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "research.fact-checker",
+  "name": "Fact Checker",
+  "description": "Verifică afirmațiile din raport față de surse și semnalează ce nu e susținut.",
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "enabled": false,
+  "collaborators": [
+    "research.writer"
+  ]
+}

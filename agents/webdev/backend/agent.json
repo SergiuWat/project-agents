@@ -1,0 +1,9 @@
+{
+  "id": "webdev.backend",
+  "name": "Backend Developer",
+  "description": "Construiește API-ul ASP.NET Core și evenimentele SignalR, și publică contractul OpenAPI folosit de agentul UI.",
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "enabled": true,
+  "collaborators": ["webdev.ui"]
+}

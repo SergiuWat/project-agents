@@ -1,0 +1,7 @@
+{
+  "id": "core",
+  "name": "Core",
+  "description": "Agenții de bază: orchestratorul care vorbește cu tine și maintainer-ul care administrează agenții.",
+  "icon": "hub",
+  "order": 0
+}

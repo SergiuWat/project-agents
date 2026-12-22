@@ -1,0 +1,9 @@
+{
+  "id": "webdev.ui",
+  "name": "UI Developer",
+  "description": "Construiește interfața Angular (pagini, componente, stare) pe baza contractului API publicat de agentul Backend.",
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "enabled": true,
+  "collaborators": ["webdev.backend"]
+}

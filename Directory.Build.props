@@ -1,0 +1,10 @@
+<Project>
+  <!-- Applies to every .NET project in the repo. Runs the code-style analyzers from .editorconfig during
+       `dotnet build`, so dead code (unused usings / private members / parameters) shows up as warnings. -->
+  <PropertyGroup>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Required for IDE0005 (unnecessary using) to run at build time; missing XML docs (CS1591) are not enforced. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+</Project>

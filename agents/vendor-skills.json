@@ -1,0 +1,64 @@
+[
+  {
+    "target": "webdev/ui/skills/angular-developer",
+    "repo": "angular/skills",
+    "branch": "main",
+    "path": "angular-developer",
+    "license": "MIT",
+    "licenseUrl": "https://raw.githubusercontent.com/angular/angular/main/LICENSE",
+    "exclude": ["references/tailwind-css.md", "references/server-side-rendering.md"],
+    "why": "Skill-ul OFICIAL Angular (generat din angular/angular). Acoperă Angular 22: signals, resource, Signal Forms, DI, routing, testare cu Vitest.",
+    "excludedBecause": "Folosim Angular Material, nu Tailwind; aplicația nu folosește SSR."
+  },
+  {
+    "target": "webdev/backend/skills/dotnet-webapi",
+    "repo": "dotnet/skills",
+    "branch": "main",
+    "path": "plugins/dotnet-aspnetcore/skills/dotnet-webapi",
+    "license": "MIT",
+    "licenseUrl": "https://raw.githubusercontent.com/dotnet/skills/main/LICENSE",
+    "exclude": [],
+    "why": "Skill-ul OFICIAL .NET pentru Web API: Minimal APIs, TypedResults, OpenAPI, ProblemDetails, CancellationToken."
+  },
+  {
+    "target": "webdev/backend/skills/dotnet-ai-technology-selection",
+    "repo": "dotnet/skills",
+    "branch": "main",
+    "path": "plugins/dotnet-ai/skills/technology-selection",
+    "license": "MIT",
+    "licenseUrl": "https://raw.githubusercontent.com/dotnet/skills/main/LICENSE",
+    "exclude": [],
+    "why": "Skill-ul OFICIAL .NET pentru AI: Microsoft.Extensions.AI (IChatClient), Agent Framework, Ollama — baza pentru orchestrator."
+  },
+  {
+    "target": "webdev/backend/skills/agent-framework-dotnet",
+    "repo": "microsoft/agent-framework",
+    "branch": "main",
+    "path": "skills/agent-framework-builder-dotnet",
+    "license": "MIT",
+    "licenseUrl": "https://raw.githubusercontent.com/microsoft/agent-framework/main/LICENSE",
+    "exclude": [],
+    "why": "Skill-ul OFICIAL Microsoft Agent Framework (C#): agenți, workflows multi-agent, tool-uri."
+  },
+  {
+    "target": "webdev/backend/skills/dotnet-mcp-builder",
+    "repo": "github/awesome-copilot",
+    "branch": "main",
+    "path": "skills/dotnet-mcp-builder",
+    "license": "MIT",
+    "licenseUrl": "https://raw.githubusercontent.com/github/awesome-copilot/main/LICENSE",
+    "exclude": [],
+    "why": "Servere/clienți MCP în C# cu SDK-ul ModelContextProtocol 2.x (stdio, HTTP, tool-uri)."
+  },
+  {
+    "target": "webdev/backend/skills/fastapi",
+    "repo": "fastapi/fastapi",
+    "branch": "master",
+    "path": "fastapi/.agents/skills/fastapi",
+    "license": "MIT",
+    "licenseUrl": "https://raw.githubusercontent.com/fastapi/fastapi/master/LICENSE",
+    "exclude": ["references/fastapi-cloud.md"],
+    "why": "Skill-ul OFICIAL FastAPI — pentru serviciul Python de research (services/research).",
+    "excludedBecause": "FastAPI Cloud e un serviciu plătit; rulăm local."
+  }
+]

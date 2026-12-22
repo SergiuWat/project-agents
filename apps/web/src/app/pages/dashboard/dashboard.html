@@ -1,0 +1,81 @@
+<h1 class="page-title">Dashboard</h1>
+<p class="page-subtitle">Ce fac agenții tăi acum.</p>
+
+@if (live.issues().length > 0) {
+  <a class="banner warning" routerLink="/settings">
+    <mat-icon>warning</mat-icon>
+    <span>{{ live.issues().length }} probleme de configurare la agenți — vezi Setări.</span>
+  </a>
+}
+
+<section class="stats">
+  @for (stat of stats(); track stat.label) {
+    <mat-card appearance="outlined" class="stat">
+      <mat-icon>{{ stat.icon }}</mat-icon>
+      <div>
+        <div class="value">
+          {{ stat.value }}
+          @if (stat.total !== undefined) {
+            <span class="muted">/ {{ stat.total }}</span>
+          }
+        </div>
+        <div class="muted">{{ stat.label }}</div>
+      </div>
+    </mat-card>
+  }
+</section>
+
+<h2 class="section-title">Categorii</h2>
+<section class="categories">
+  @for (category of live.categories(); track category.id) {
+    <mat-card appearance="outlined" class="category">
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="category-icon">{{ category.icon }}</mat-icon>
+        <mat-card-title>{{ category.name }}</mat-card-title>
+        <mat-card-subtitle>{{ category.agents.length }} agenți</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        @for (agent of category.agents; track agent.id) {
+          <a class="agent-row" [routerLink]="['/agents', agent.id]">
+            <div class="agent-main">
+              <span class="agent-name">{{ agent.name }}</span>
+              <app-agent-state [state]="agent.state" />
+            </div>
+            @if (live.tasksById().get(agent.currentTaskId ?? ''); as task) {
+              <div class="agent-task">
+                <span class="muted">{{ task.title }}</span>
+                <mat-progress-bar mode="determinate" [value]="task.progress" />
+              </div>
+            }
+          </a>
+        }
+      </mat-card-content>
+    </mat-card>
+  } @empty {
+    <p class="muted">Niciun agent încărcat încă.</p>
+  }
+</section>
+
+<h2 class="section-title">Activitate recentă</h2>
+<mat-card appearance="outlined">
+  <mat-card-content>
+    @for (task of recentTasks(); track task.id) {
+      <div class="task-row">
+        <app-task-status [status]="task.status" />
+        <div class="task-text">
+          <div>{{ task.title }}</div>
+          <div class="muted small">
+            {{ live.agent(task.agentId)?.name ?? 'Neasignat' }} · {{ task.updatedAt | date: 'HH:mm:ss' }}
+            @if (task.message) {
+              · {{ task.message }}
+            }
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <p class="muted">
+        Niciun task încă. Creează unul din <a routerLink="/tasks">Taskuri</a>.
+      </p>
+    }
+  </mat-card-content>
+</mat-card>

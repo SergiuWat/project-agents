@@ -1,0 +1,78 @@
+<a mat-button routerLink="/agents"><mat-icon>arrow_back</mat-icon> Agenți</a>
+
+@if (agent(); as agent) {
+  <header class="header">
+    <div>
+      <h1 class="page-title">{{ agent.name }}</h1>
+      <p class="page-subtitle">
+        {{ category()?.name }} · <code>{{ agent.id }}</code>
+      </p>
+    </div>
+    <app-agent-state [state]="agent.state" />
+  </header>
+
+  <div class="layout">
+    <mat-card appearance="outlined">
+      <mat-card-header><mat-card-title>Despre</mat-card-title></mat-card-header>
+      <mat-card-content>
+        <p>{{ agent.description }}</p>
+        <dl class="facts">
+          <dt>Provider</dt>
+          <dd>{{ agent.provider }}</dd>
+          <dt>Model</dt>
+          <dd>{{ agent.model }}</dd>
+          <dt>Colaborează cu</dt>
+          <dd>
+            @for (id of agent.collaborators; track id; let last = $last) {
+              <a [routerLink]="['/agents', id]">{{ live.agent(id)?.name ?? id }}</a>{{ last ? '' : ', ' }}
+            } @empty {
+              —
+            }
+          </dd>
+        </dl>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Skill-uri ({{ agent.skills.length }})</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-list>
+          @for (skill of agent.skills; track skill.path) {
+            <mat-list-item lines="3">
+              <mat-icon matListItemIcon>extension</mat-icon>
+              <span matListItemTitle>{{ skill.name }}</span>
+              <span matListItemLine>{{ skill.description }}</span>
+              <span matListItemLine class="muted"><code>agents/{{ skill.path }}</code></span>
+            </mat-list-item>
+          } @empty {
+            <p class="muted">Niciun skill.</p>
+          }
+        </mat-list>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <h2 class="section-title">Taskuri</h2>
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      @for (task of tasks(); track task.id) {
+        <div class="task-row">
+          <app-task-status [status]="task.status" />
+          <div class="task-text">
+            <div>{{ task.title }}</div>
+            <div class="muted">{{ task.updatedAt | date: 'dd.MM HH:mm' }} {{ task.message ? '· ' + task.message : '' }}</div>
+            @if (task.status === 'Running') {
+              <mat-progress-bar mode="determinate" [value]="task.progress" />
+            }
+          </div>
+        </div>
+      } @empty {
+        <p class="muted">Agentul nu are taskuri.</p>
+      }
+    </mat-card-content>
+  </mat-card>
+} @else if (live.catalog()) {
+  <p class="muted">Agentul <code>{{ id() }}</code> nu există.</p>
+}

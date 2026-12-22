@@ -1,0 +1,25 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Node / Angular (apps/web has its own .gitignore too)
+node_modules/
+dist/
+.angular/
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/

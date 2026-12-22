@@ -1,0 +1,9 @@
+{
+  "id": "core.orchestrator",
+  "name": "Orchestrator",
+  "description": "Discută cu utilizatorul (text/voce), împarte cererile în taskuri, le deleagă subagenților și raportează când sunt gata.",
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "enabled": true,
+  "collaborators": ["core.maintainer"]
+}

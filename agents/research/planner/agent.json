@@ -1,0 +1,12 @@
+{
+  "id": "research.planner",
+  "name": "Research Planner",
+  "description": "Împarte întrebarea în sub-întrebări și stabilește ce surse trebuie căutate.",
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "enabled": false,
+  "collaborators": [
+    "research.searcher",
+    "research.writer"
+  ]
+}

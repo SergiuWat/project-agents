@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ollama",
+    "name": "Ollama (local)",
+    "kind": "local",
+    "baseUrl": "http://localhost:11434",
+    "models": ["qwen3:4b"],
+    "requiredSecrets": [],
+    "notes": "Gratuit, rulează pe GPU-ul local. Modele noi: `ollama pull <model>`."
+  },
+  {
+    "id": "gemini",
+    "name": "Google Gemini",
+    "kind": "cloud",
+    "baseUrl": "https://generativelanguage.googleapis.com",
+    "models": ["gemini-2.5-flash"],
+    "requiredSecrets": ["Providers:gemini:ApiKey"],
+    "notes": "Free tier din Google AI Studio. Datele de pe free tier pot fi folosite pentru antrenare — nu trimite date sensibile."
+  },
+  {
+    "id": "groq",
+    "name": "Groq",
+    "kind": "cloud",
+    "baseUrl": "https://api.groq.com/openai/v1",
+    "models": ["llama-3.3-70b-versatile"],
+    "requiredSecrets": ["Providers:groq:ApiKey"],
+    "notes": "Free tier din console.groq.com, API compatibil OpenAI, foarte rapid."
+  }
+]

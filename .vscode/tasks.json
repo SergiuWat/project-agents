@@ -1,0 +1,43 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Gateway",
+      "type": "shell",
+      "command": "dotnet run --project src/Gateway --launch-profile http",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "gateway",
+        "pattern": { "regexp": "^__never__$" },
+        "background": { "activeBegins": true, "beginsPattern": "Building", "endsPattern": "Now listening on" }
+      },
+      "presentation": { "panel": "dedicated", "group": "app" }
+    },
+    {
+      "label": "Web",
+      "type": "shell",
+      "command": "npx ng serve",
+      "options": {
+        "cwd": "${workspaceFolder}/apps/web",
+        "env": { "PATH": "${env:LOCALAPPDATA}\\Programs\\node-x64;${env:PATH}" }
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "web",
+        "pattern": { "regexp": "^__never__$" },
+        "background": {
+          "activeBegins": true,
+          "beginsPattern": "Building|Changes detected",
+          "endsPattern": "Local:|bundle generation (complete|failed)"
+        }
+      },
+      "presentation": { "panel": "dedicated", "group": "app" }
+    },
+    {
+      "label": "Pornește tot",
+      "dependsOn": ["Gateway", "Web"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    }
+  ]
+}
